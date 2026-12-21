@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANTEP'İN İZİNDE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b09;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#101511;border-bottom:1px solid #26352a}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#21d477}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#21d477}
+.container{max-width:1150px;margin:auto;padding:25px}
+.hero{min-height:420px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;padding:40px;background:linear-gradient(90deg,#07100bee,#07100b55),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400') center/cover}
+.hero h1{font-size:clamp(38px,6vw,65px);max-width:650px;margin:12px 0}
+.hero p{color:#ddd;font-size:18px;line-height:1.6}
+button{background:#16a65c;border:0;border-radius:25px;padding:13px 22px;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#20ce75}
+h2{margin-top:45px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#151d17;border:1px solid #29372d;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-content{padding:17px}
+.card p{color:#b7c1b9;line-height:1.5}
+.green{color:#20d477}
+.progress{height:12px;background:#29332c;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#20d477;width:0%;transition:.3s}
+.reward{text-align:center;padding:25px}
+section{scroll-margin-top:20px}
+footer{text-align:center;padding:35px;color:#89958c;margin-top:50px;border-top:1px solid #29332c}
+@media(max-width:600px){header{gap:15px}.hero{padding:25px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANTEP'İN <span>İZİNDE</span></div>
+<nav>
+<a href="#ana">Ana Sayfa</a>
+<a href="#kesfet">Keşfet</a>
+<a href="#oduller">Ödüller</a>
+<a href="#profil">Profilim</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="ana">
+<p class="green">GAZİANTEP'İ KEŞFET</p>
+<h1>Gaziantep'i keşfet, izini bırak!</h1>
+<p>Tarihi sokakları gez, kültürünü tanı, yöresel lezzetleri keşfet ve ödüller kazan!</p>
+<button onclick="document.getElementById('kesfet').scrollIntoView({behavior:'smooth'})">KEŞFE BAŞLA →</button>
+</section>
+
+<section id="kesfet">
+<h2>📍 Keşfedilecek 10 Durak</h2>
+<p style="color:#aaa">Gaziantep'in güzelliklerini keşfetmeye hazır mısın?</p>
+<div class="cards" id="places"></div>
+</section>
+
+<section id="profil">
+<h2>👤 Keşif Profilim</h2>
+<div class="card">
+<div class="card-content">
+<h3>Keşif ilerlemen</h3>
+<h2 class="green" id="count">0 / 10</h2>
+<div class="progress"><div id="bar"></div></div>
+<p id="percent">Keşif yolculuğun seni bekliyor!</p>
+<div id="visited"></div>
+</div>
+</div>
+</section>
+
+<section id="oduller">
+<h2>🏆 Ödüllerim</h2>
+<div class="cards">
+<div class="card reward">🥉<h3>3 Durak</h3><p id="r3">Kilitli</p></div>
+<div class="card reward">🥈<h3>5 Durak</h3><p id="r5">Kilitli</p></div>
+<div class="card reward">🥇<h3>8 Durak</h3><p id="r8">Kilitli</p></div>
+<div class="card reward">🏆<h3>10 Durak</h3><p id="r10">Kilitli</p></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+ANTEP'İN İZİNDE © 2026
+<p>Gaziantep'i keşfet, izini bırak!</p>
+</footer>
+
+<script>
+const places=[
+["Zeugma Mozaik Müzesi","Dünyaca ünlü mozaikleri keşfet.","https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=600"],
+["Gaziantep Kalesi","Şehrin tarihi simgesini ziyaret et.","https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600"],
+["Oyuncak Müzesi","Geçmişten günümüze oyuncakları gör.","https://images.unsplash.com/photo-1560961911-ba7ef651a56c?w=600"],
+["Hamam Müzesi","Geleneksel hamam kültürünü tanı.","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"],
+["Bakırcılar Çarşısı","El emeği bakır ürünlerini keşfet.","https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600"],
+["Şehitlik Abidesi","Tarihi ve milli değerlerimizi tanı.","https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600"],
+["Emine Göğüş Mutfak Müzesi","Gaziantep mutfağının hikâyesini öğren.","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600"],
+["Gaziantepspor Müzesi","Gaziantep futbol tarihini keşfet.","https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600"],
+["Yerel Beyran ve Yemek İşletmesi","Gaziantep'in yöresel lezzetlerini tat.","https://images.unsplash.com/photo-1547592180-85f173990554?w=600"],
+["İmam Çağdaş","Meşhur Antep baklavasını keşfet.","https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600"]
+];
+
+let visited=JSON.parse(localStorage.getItem("antepVisited")||"[]");
+
+function render(){
+document.getElementById("places").innerHTML=places.map((p,i)=>`
+<div class="card">
+<img src="${p[2]}" alt="${p[0]}" onerror="this.style.display='none'">
+<div class="card-content">
+<h3>${i+1}. ${p[0]}</h3>
+<p>${p[1]}</p>
+<button onclick="toggle(${i})">${visited.includes(i)?"✓ Tamamlandı":"Durağı Tamamla"}</button>
+</div>
+</div>`).join("");
+
+let n=visited.length;
+document.getElementById("count").innerText=n+" / 10";
+document.getElementById("bar").style.width=(n*10)+"%";
+document.getElementById("percent").innerText="%"+(n*10)+" tamamlandı!";
+document.getElementById("visited").innerHTML=visited.map(i=>"✓ "+places[i][0]).join("<br>");
+[3,5,8,10].forEach(x=>{
+document.getElementById("r"+x).innerText=n>=x?"🏆 Kazanıldı!":(x-n)+" durak kaldı";
+});
+}
+
+function toggle(i){
+if(visited.includes(i))visited=visited.filter(x=>x!==i);
+else visited.push(i);
+localStorage.setItem("antepVisited",JSON.stringify(visited));
+render();
+}
+render();
+</script>
+
+</body>
+</html>
