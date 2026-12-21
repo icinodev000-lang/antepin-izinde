@@ -295,4 +295,99 @@ function demoRegister(e){
 }
 </script>
 </body>
+
+<style>
+.visit-button {
+  background:#285b43;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:10px;
+}
+.visit-button.done {
+  background:#ad713f;
+}
+.reward-box {
+  background:#183c30;
+  color:white;
+  padding:22px;
+  border-radius:14px;
+  margin:20px 0;
+}
+.reward-item {
+  background:#fffefa;
+  color:#183c30;
+  padding:15px;
+  border-radius:10px;
+  margin:10px 0;
+}
+</style>
+
+<div class="reward-box">
+  <h2>🏆 Keşif İlerlemen</h2>
+  <h3 id="visitCount">0 / 10 Durak</h3>
+  <div style="background:#aaa;height:12px;border-radius:20px">
+    <div id="visitBar" style="background:#e5bd8d;width:0%;height:12px;border-radius:20px"></div>
+  </div>
+  <div id="rewardList"></div>
+</div>
+
+<script>
+(function(){
+ const cards=document.querySelectorAll("#places .card");
+ let completed=JSON.parse(localStorage.getItem("antepDone")||"[]");
+
+ function update(){
+   const count=completed.length;
+   document.getElementById("visitCount").textContent=count+" / 10 Durak";
+   document.getElementById("visitBar").style.width=(count*10)+"%";
+
+   const rewards=[
+     [3,"🥉","İlk Adım"],
+     [5,"🥈","Keşif Ustası"],
+     [8,"🥇","Antep Kaşifi"],
+     [10,"🏆","Şampiyon"]
+   ];
+
+   document.getElementById("rewardList").innerHTML=
+   rewards.map(r=>`
+     <div class="reward-item">
+       ${r[1]} ${r[2]}:
+       ${count>=r[0]?"✅ Kazanıldı!":"🔒 "+r[0]+" durağa ulaş"}
+     </div>
+   `).join("");
+ }
+
+ cards.forEach((card,index)=>{
+   const button=document.createElement("button");
+   button.className="visit-button";
+   button.textContent=completed.includes(index)
+     ?"✓ Ziyaret edildi"
+     :"Burayı ziyaret ettim";
+
+   if(completed.includes(index)) button.classList.add("done");
+
+   button.addEventListener("click",()=>{
+     if(completed.includes(index)){
+       completed=completed.filter(x=>x!==index);
+     }else{
+       completed.push(index);
+     }
+     localStorage.setItem("antepDone",JSON.stringify(completed));
+     button.textContent=completed.includes(index)
+       ?"✓ Ziyaret edildi"
+       :"Burayı ziyaret ettim";
+     button.classList.toggle("done",completed.includes(index));
+     update();
+   });
+
+   card.querySelector(".card-body")?.appendChild(button);
+ });
+ update();
+})();
+</script>
+
 </html>
