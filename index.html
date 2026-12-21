@@ -4,139 +4,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANTEP'İN İZİNDE</title>
+<title>ANTEP'İN İZİNDE | Gaziantep'i Keşfet</title>
+<meta name="description" content="Gaziantep'in tarihini, kültürünü ve yöresel lezzetlerini keşfet.">
 <style>
+:root {
+  --cream:#f7f3e9;
+  --green:#183c30;
+  --green2:#285b43;
+  --copper:#ad713f;
+  --text:#26372e;
+  --muted:#77766d;
+  --white:#fffefa;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080b09;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#101511;border-bottom:1px solid #26352a}
-.logo{font-size:24px;font-weight:bold}
-.logo span{color:#21d477}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#21d477}
-.container{max-width:1150px;margin:auto;padding:25px}
-.hero{min-height:420px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;padding:40px;background:linear-gradient(90deg,#07100bee,#07100b55),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400') center/cover}
-.hero h1{font-size:clamp(38px,6vw,65px);max-width:650px;margin:12px 0}
-.hero p{color:#ddd;font-size:18px;line-height:1.6}
-button{background:#16a65c;border:0;border-radius:25px;padding:13px 22px;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#20ce75}
-h2{margin-top:45px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#151d17;border:1px solid #29372d;border-radius:16px;overflow:hidden}
-.card img{width:100%;height:180px;object-fit:cover}
-.card-content{padding:17px}
-.card p{color:#b7c1b9;line-height:1.5}
-.green{color:#20d477}
-.progress{height:12px;background:#29332c;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#20d477;width:0%;transition:.3s}
-.reward{text-align:center;padding:25px}
-section{scroll-margin-top:20px}
-footer{text-align:center;padding:35px;color:#89958c;margin-top:50px;border-top:1px solid #29332c}
-@media(max-width:600px){header{gap:15px}.hero{padding:25px}}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--cream);color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:var(--white);padding:16px 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #e8e0d2;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:900;color:var(--green)}
+.logo span{color:var(--copper)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--green);text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--copper)}
+button,.btn{
+ border:0;border-radius:9px;padding:13px 20px;
+ background:var(--green);color:white;font-weight:bold;
+ cursor:pointer;text-decoration:none;display:inline-block;
+}
+button:hover,.btn:hover{background:var(--green2)}
+.outline{background:transparent;color:var(--green);border:1px solid var(--green)}
+.wrap{max-width:1180px;margin:auto;padding:25px}
+.hero{
+ min-height:490px;border-radius:20px;overflow:hidden;
+ display:flex;align-items:center;padding:55px;
+ color:white;
+ background:
+ linear-gradient(90deg,rgba(15,42,31,.92),rgba(15,42,31,.25)),
+ url('https://www.odamax.com/omag/wp-content/uploads/2024/01/antep-zeugma-muzesi-800x582.jpg') center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{color:#e5bd8d;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:15px 0;line-height:1.08}
+.hero p{font-size:18px;line-height:1.7;color:#f2eee5}
+.hero button{background:var(--copper);margin-top:12px}
+section{padding-top:35px;scroll-margin-top:90px}
+.section-title{font-size:30px;color:var(--green)}
+.sub{color:var(--muted);line-height:1.6}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+ gap:22px;margin-top:25px;
+}
+.card{
+ background:var(--white);border-radius:15px;overflow:hidden;
+ border:1px solid #e8e0d2;box-shadow:0 5px 18px #3023130b;
+}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.photo-missing{
+ height:190px;display:flex;align-items:center;justify-content:center;
+ background:#e9e1d2;color:#665c4d;text-align:center;padding:20px;
+}
+.card-body{padding:19px}
+.card h3{color:var(--green);margin:0 0 10px;font-size:19px}
+.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.card a{color:var(--copper);font-weight:bold;text-decoration:none}
+.tag{
+ display:inline-block;padding:6px 10px;background:#f0e6d7;
+ color:#81522f;border-radius:20px;font-size:12px;margin-bottom:12px;
+}
+.panel{
+ background:var(--green);color:white;border-radius:18px;padding:30px;
+ margin-top:25px;
+}
+.panel h2{margin-top:0}
+.panel p{color:#e1e9e2;line-height:1.7}
+.progress{height:13px;background:#526b5c;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#e5bd8d;width:0%;transition:.3s}
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.reward{
+ background:var(--white);border:1px solid #e8e0d2;
+ border-radius:14px;text-align:center;padding:23px 10px;
+}
+.reward strong{display:block;color:var(--green);margin:10px}
+input{
+ width:100%;padding:13px;border:1px solid #d8d0c1;
+ border-radius:8px;margin:7px 0 15px;background:white;
+}
+.auth{max-width:500px;margin:25px auto;background:white;padding:25px;border-radius:15px}
+.auth h3{color:var(--green)}
+.notice{font-size:12px;color:#777;line-height:1.6}
+footer{
+ margin-top:60px;background:var(--green);color:white;
+ padding:40px 7%;text-align:center;line-height:1.8;
+}
+footer span{color:#e5bd8d}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center;gap:13px}
+ .hero{padding:28px;min-height:420px}
+ .wrap{padding:16px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ANTEP'İN <span>İZİNDE</span></div>
-<nav>
-<a href="#ana">Ana Sayfa</a>
-<a href="#kesfet">Keşfet</a>
-<a href="#oduller">Ödüller</a>
-<a href="#profil">Profilim</a>
-</nav>
+ <div class="logo">ANTEP'İN <span>İZİNDE</span></div>
+ <nav>
+  <a href="#ana">Ana Sayfa</a>
+  <a href="#kesfet">Keşfet</a>
+  <a href="#harita">Duraklar</a>
+  <a href="#oduller">Ödüller</a>
+  <a href="#giris">Giriş Yap</a>
+ </nav>
 </header>
 
-<main class="container">
+<main class="wrap">
 
 <section class="hero" id="ana">
-<p class="green">GAZİANTEP'İ KEŞFET</p>
-<h1>Gaziantep'i keşfet, izini bırak!</h1>
-<p>Tarihi sokakları gez, kültürünü tanı, yöresel lezzetleri keşfet ve ödüller kazan!</p>
-<button onclick="document.getElementById('kesfet').scrollIntoView({behavior:'smooth'})">KEŞFE BAŞLA →</button>
+ <div class="hero-content">
+  <div class="eyebrow">GAZİANTEP'İN HİKÂYESİ</div>
+  <h1>Gaziantep'i keşfet, izini bırak!</h1>
+  <p>Tarihi sokakları gez, kültürünü tanı, eşsiz lezzetleri keşfet.
+  Her durakta yeni bir hikâye, her keşifte yeni bir ödül seni bekliyor.</p>
+  <button onclick="document.getElementById('kesfet').scrollIntoView()">KEŞFE BAŞLA →</button>
+ </div>
 </section>
 
 <section id="kesfet">
-<h2>📍 Keşfedilecek 10 Durak</h2>
-<p style="color:#aaa">Gaziantep'in güzelliklerini keşfetmeye hazır mısın?</p>
-<div class="cards" id="places"></div>
+ <h2 class="section-title">Gaziantep'i Keşfet</h2>
+ <p class="sub">Şehrin en özel 10 durağını keşif yolculuğuna ekle.</p>
+ <div class="cards" id="places"></div>
 </section>
 
-<section id="profil">
-<h2>👤 Keşif Profilim</h2>
-<div class="card">
-<div class="card-content">
-<h3>Keşif ilerlemen</h3>
-<h2 class="green" id="count">0 / 10</h2>
-<div class="progress"><div id="bar"></div></div>
-<p id="percent">Keşif yolculuğun seni bekliyor!</p>
-<div id="visited"></div>
-</div>
-</div>
+<section id="harita">
+ <h2 class="section-title">Keşif Duraklarım</h2>
+ <p class="sub">Her durağın konumunu haritada açabilirsin.</p>
+ <div class="panel">
+  <h2>Keşif ilerlemen</h2>
+  <h1 id="count">0 / 10</h1>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="percent">Henüz keşif tamamlamadın.</p>
+  <p>Not: Şimdilik bu bölüm kişisel deneme listesidir. Gerçek ziyaret doğrulaması QR kod ve sunucu bağlantısı eklendiğinde çalışacaktır.</p>
+ </div>
 </section>
 
 <section id="oduller">
-<h2>🏆 Ödüllerim</h2>
-<div class="cards">
-<div class="card reward">🥉<h3>3 Durak</h3><p id="r3">Kilitli</p></div>
-<div class="card reward">🥈<h3>5 Durak</h3><p id="r5">Kilitli</p></div>
-<div class="card reward">🥇<h3>8 Durak</h3><p id="r8">Kilitli</p></div>
-<div class="card reward">🏆<h3>10 Durak</h3><p id="r10">Kilitli</p></div>
-</div>
+ <h2 class="section-title">Keşif Ödülleri</h2>
+ <p class="sub">Keşfettikçe yeni rozetlere ulaş.</p>
+ <div class="reward-grid">
+  <div class="reward">🥉<strong>İlk Adım</strong><span>3 durak</span></div>
+  <div class="reward">🥈<strong>Keşif Ustası</strong><span>5 durak</span></div>
+  <div class="reward">🥇<strong>Antep Kaşifi</strong><span>8 durak</span></div>
+  <div class="reward">🏆<strong>Şampiyon</strong><span>10 durak</span></div>
+ </div>
+</section>
+
+<section id="giris">
+ <h2 class="section-title">Keşif Yolculuğuna Katıl</h2>
+ <div class="auth">
+  <h3>Üye Girişi</h3>
+  <form onsubmit="demoLogin(event)">
+   <label>E-posta adresin</label>
+   <input type="email" id="email" placeholder="ornek@mail.com" required>
+   <label>Şifren</label>
+   <input type="password" id="password" placeholder="Şifren" required>
+   <button type="submit">Giriş Yap</button>
+  </form>
+  <hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+  <h3>Yeni Hesap Oluştur</h3>
+  <form onsubmit="demoRegister(event)">
+   <label>Adın</label>
+   <input id="name" placeholder="Ad Soyad" required>
+   <label>E-posta adresin</label>
+   <input id="newEmail" type="email" placeholder="ornek@mail.com" required>
+   <label>Telefon numaran</label>
+   <input id="phone" type="tel" placeholder="05XX XXX XX XX">
+   <label>Şifre</label>
+   <input id="newPassword" type="password" minlength="6" placeholder="En az 6 karakter" required>
+   <button type="submit">Kayıt Ol</button>
+  </form>
+  <p id="authMessage" class="notice">
+   Bu ekran şu an tasarım demosudur. Gerçek hesap oluşturma, e-posta doğrulama ve güvenli giriş için Supabase bağlantısı kurulmalıdır. Gerçek şifreni bu demo sürümünde kullanma.
+  </p>
+ </div>
 </section>
 
 </main>
 
 <footer>
-ANTEP'İN İZİNDE © 2026
-<p>Gaziantep'i keşfet, izini bırak!</p>
+ <h2>ANTEP'İN <span>İZİNDE</span></h2>
+ Gaziantep'i keşfet, izini bırak!
+ <p>© 2026 ANTEP'İN İZİNDE | Şehrin hikâyesini keşfet.</p>
 </footer>
 
 <script>
-const places=[
-["Zeugma Mozaik Müzesi","Dünyaca ünlü mozaikleri keşfet.","https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=600"],
-["Gaziantep Kalesi","Şehrin tarihi simgesini ziyaret et.","https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600"],
-["Oyuncak Müzesi","Geçmişten günümüze oyuncakları gör.","https://images.unsplash.com/photo-1560961911-ba7ef651a56c?w=600"],
-["Hamam Müzesi","Geleneksel hamam kültürünü tanı.","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"],
-["Bakırcılar Çarşısı","El emeği bakır ürünlerini keşfet.","https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600"],
-["Şehitlik Abidesi","Tarihi ve milli değerlerimizi tanı.","https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600"],
-["Emine Göğüş Mutfak Müzesi","Gaziantep mutfağının hikâyesini öğren.","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600"],
-["Gaziantepspor Müzesi","Gaziantep futbol tarihini keşfet.","https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600"],
-["Yerel Beyran ve Yemek İşletmesi","Gaziantep'in yöresel lezzetlerini tat.","https://images.unsplash.com/photo-1547592180-85f173990554?w=600"],
-["İmam Çağdaş","Meşhur Antep baklavasını keşfet.","https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600"]
+const places = [
+{
+ name:"Zeugma Mozaik Müzesi",
+ desc:"Dünyaca ünlü Çingene Kızı mozaiği ve Roma döneminden eşsiz eserlerle tanış.",
+ image:"https://www.odamax.com/omag/wp-content/uploads/2024/01/antep-zeugma-muzesi-800x582.jpg",
+ source:"https://muze.gov.tr/muze-detay?DistId=GZN&SectionId=GZN01"
+},
+{
+ name:"Gaziantep Kalesi",
+ desc:"Şehrin merkezindeki tarihi kaleyi ve Gaziantep'in geçmişini keşfet.",
+ image:"https://images.trvl-media.com/place/6287706/7d957116-4ef6-470b-a3a6-5374bf5ce335.jpg?h=506&impolicy=fcrop&q=mediumHigh&w=900",
+ source:"https://www.gaziantep.bel.tr/"
+},
+{
+ name:"Oyuncak Müzesi",
+ desc:"Farklı dönemlerden oyuncakları ve çocukluk hatıralarını gör.",
+ image:"https://www.mygaziantep.com/uploads/data/MyBestplace/6/gaziantep-oyun-ve-oyuncak-muzesi-1481105097_60545814190.jpg",
+ source:"https://www.gaziantep.bel.tr/tr/tarihi-ve-kulturel-eserler/muzeler/gaziantep-oyun-ve-oyuncak-muzesi"
+},
+{
+ name:"Hamam Müzesi",
+ desc:"Geleneksel hamam kültürünü tarihi bir yapının içinde tanı.",
+ image:"https://image.gazetevatan.com/i/gazetevatan/75/750x0/6696163b42044ff93e0f1e98.jpg",
+ source:"https://www.gaziantep.bel.tr/"
+},
+{
+ name:"Bakırcılar Çarşısı",
+ desc:"Ustaların el emeği bakır ürünlerini ve tarihi çarşı kültürünü keşfet.",
+ image:"https://gazeteeksprescom.teimg.com/gazeteekspres-com/uploads/2025/09/bakircilar-carsisi-2-1.jpg",
+ source:"https://www.gaziantep.bel.tr/tr/tarihi-ve-kulturel-eserler/tarihi-carsilar-pazarlar-ve-bedestenler/bakircilar-carsisi"
+},
+{
+ name:"Şehitlik Abidesi",
+ desc:"Gaziantep'in kurtuluş mücadelesini ve şehitlerini an.",
+ image:"",
+ source:"https://www.google.com/maps/search/?api=1&query=Gaziantep+Sehitlik+Abidesi"
+},
+{
+ name:"Emine Göğüş Mutfak Müzesi",
+ desc:"Gaziantep mutfağının geleneklerini, araçlarını ve yemek kültürünü öğren.",
+ image:"https://gaziantepdoguscom.teimg.com/gaziantepdogus-com/uploads/2025/09/emine-gogus.jpg",
+ source:"https://www.gaziantep.bel.tr/tr/tarihi-ve-kulturel-eserler/muzeler/emine-gogus-mutfak-muzesi"
+},
+{
+ name:"Gaziantepspor Müzesi",
+ desc:"Gaziantep futbolunun tarihini ve kulübün hatıralarını keşfet.",
+ image:"",
+ source:"https://www.google.com/maps/search/?api=1&query=Gaziantepspor+Muzesi+Gaziantep"
+},
+{
+ name:"Yerel Beyran ve Yemek İşletmesi",
+ desc:"Gaziantep'in meşhur beyranını ve yöresel yemeklerini tat.",
+ image:"",
+ source:"https://www.google.com/maps/search/?api=1&query=Gaziantep+beyran"
+},
+{
+ name:"İmam Çağdaş",
+ desc:"Gaziantep'in meşhur baklavasını ve geleneksel lezzetlerini dene.",
+ image:"https://images.squarespace-cdn.com/content/v1/5a2915cebff20052a88638f2/70fe1a79-5418-44e5-acbc-1de0100b7a91/Baklava%2Bat%2BImam%2BCagdas%2BKebab%2Bin%2BGaziantep.jpg",
+ source:"https://www.google.com/maps/search/?api=1&query=Imam+Cogdas+Gaziantep"
+}
 ];
 
-let visited=JSON.parse(localStorage.getItem("antepVisited")||"[]");
+const placesEl=document.getElementById("places");
+placesEl.innerHTML=places.map((p,i)=>`
+ <article class="card">
+  ${p.image
+   ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<div class=photo-missing>Bu durağın fotoğrafı henüz eklenmedi</div>'">`
+   : `<div class="photo-missing">Bu durağın doğrulanmış fotoğrafı henüz eklenmedi</div>`}
+  <div class="card-body">
+   <span class="tag">DURAK ${i+1}</span>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <a href="${p.source}" target="_blank" rel="noopener">Mekânı incele / Konumu aç →</a>
+  </div>
+ </article>
+`).join("");
 
-function render(){
-document.getElementById("places").innerHTML=places.map((p,i)=>`
-<div class="card">
-<img src="${p[2]}" alt="${p[0]}" onerror="this.style.display='none'">
-<div class="card-content">
-<h3>${i+1}. ${p[0]}</h3>
-<p>${p[1]}</p>
-<button onclick="toggle(${i})">${visited.includes(i)?"✓ Tamamlandı":"Durağı Tamamla"}</button>
-</div>
-</div>`).join("");
-
-let n=visited.length;
-document.getElementById("count").innerText=n+" / 10";
-document.getElementById("bar").style.width=(n*10)+"%";
-document.getElementById("percent").innerText="%"+(n*10)+" tamamlandı!";
-document.getElementById("visited").innerHTML=visited.map(i=>"✓ "+places[i][0]).join("<br>");
-[3,5,8,10].forEach(x=>{
-document.getElementById("r"+x).innerText=n>=x?"🏆 Kazanıldı!":(x-n)+" durak kaldı";
-});
+function demoLogin(e){
+ e.preventDefault();
+ document.getElementById("authMessage").textContent=
+ "Bu yalnızca giriş ekranı demosudur. Gerçek giriş sistemi henüz bağlanmadı.";
 }
-
-function toggle(i){
-if(visited.includes(i))visited=visited.filter(x=>x!==i);
-else visited.push(i);
-localStorage.setItem("antepVisited",JSON.stringify(visited));
-render();
+function demoRegister(e){
+ e.preventDefault();
+ document.getElementById("authMessage").textContent=
+ "Kayıt ekranı hazırlandı; gerçek hesap oluşturma için güvenli üyelik servisi bağlanmalıdır.";
 }
-render();
 </script>
-
 </body>
 </html>
